@@ -1,0 +1,18 @@
+## Interface: 120001
+## Title: Harreks Advanced Nameplates
+## Author: Harrek
+## Version: 1.0.0
+## Notes: Functionality enhancement for default nameplates
+## IconTexture: Interface/Addons/HarreksAdvancedNameplates/harrek-logo.png
+## SavedVariables: HANDB
+## OptionalDeps: HarreksAdvancedUI
+## Group: HarreksAdvancedUI
+## LoadSavedVariablesFirst: 1
+
+Libraries/LibAdvancedMenuBuilder/LibAdvancedMenuBuilder.lua
+
+init.lua
+data.lua
+utility.lua
+core.lua
+main.lua
