@@ -54,3 +54,8 @@ function Util.ColorAllNameplates()
         end
     end
 end
+
+function Util.EnableFriendlyNameplates()
+    C_CVar.SetCVar('UnitNameFriendlyPlayerName', 1)
+    C_CVar.SetCVar('nameplateShowFriendlyPlayers', 1)
+end

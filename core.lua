@@ -5,18 +5,21 @@ local Core = NS.Core
 
 function Core.NameOnlyFriendlyNameplates(value)
     if not InCombatLockdown() then
+        Util.EnableFriendlyNameplates()
         C_CVar.SetCVar('nameplateShowOnlyNameForFriendlyPlayerUnits', value and 1 or 0)
     end
 end
 
 function Core.ClassColoredFriendlyNameplates(value)
     if not InCombatLockdown() then
+        Util.EnableFriendlyNameplates()
         C_CVar.SetCVar('nameplateUseClassColorForFriendlyPlayerUnitNames', value and 1 or 0)
     end
 end
 
 function Core.RemoveRealmFriendlyNameplates(value)
     if value then
+        Util.EnableFriendlyNameplates()
         TextureLoadingGroupMixin.RemoveTexture({ textures = NamePlateFriendlyFrameOptions }, "updateNameUsesGetUnitName")
     end
 end

@@ -11,4 +11,9 @@ if HANDB.version ~= NS.Version then
     HANDB.version = NS.Version
 end
 
-print('|cnNORMAL_FONT_COLOR:AdvancedNameplates|r v' .. HANDB.version .. ' by Harrek. use |cnNORMAL_FONT_COLOR:/han|r to open the settings.')
+--[[
+TODO:
+- Add hit-rec editing options
+- Add bright on purgeable setting
+- change background color to something not transparent
+]]
