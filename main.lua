@@ -2,6 +2,8 @@ local _, NS = ...
 local Data = NS.Data
 local Util = NS.Util
 local Core = NS.Core
+local LAMB = NS.LibAdvancedMenuBuilder
+local Version = NS.Version
 
 local levelTracker = CreateFrame("Frame")
 levelTracker:RegisterEvent("PLAYER_LEVEL_UP")
@@ -23,12 +25,11 @@ loadTracker:SetScript('OnEvent', function(_, _, addonName)
         end
         local HAUS = HarreksAdvancedUiSuite or {}
         local parent = HAUS and HAUS.settingsCategory or nil
-        local LAMB = NS.LibAdvancedMenuBuilder
-        local category = LAMB.CreateOptionsPanel(settings, HANDB, 'Advanced Nameplates ' .. NS.Version, 'vertical', parent)
+        local category = LAMB.CreateOptionsPanel(settings, HANDB, 'Advanced Nameplates ' .. Version, 'vertical', parent)
 
         --If the container exists, register hanp as a component
-        if HAUS then
-            HAUS.RegisterComponent('HarreksAdvancedNameplates', NS.Version, category.ID)
+        if HAUS and HAUS.RegisterComponent and type(HAUS.RegisterComponent) == 'function' then
+            HAUS.RegisterComponent('HarreksAdvancedNameplates', Version, category.ID)
         end
 
         SLASH_HARREKSADVANCEDNAMEPLATES1 = "/hanp"

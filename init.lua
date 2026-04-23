@@ -3,6 +3,7 @@ local addonName, NS = ...
 NS.Data = {}
 NS.Util = {}
 NS.Core = {}
+NS.Ui = {}
 NS.Version = C_AddOns.GetAddOnMetadata(addonName, 'Version')
 
 --Initialize saved variables

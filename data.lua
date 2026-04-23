@@ -39,6 +39,14 @@ Data.settings = {
         text = 'Enemy Nameplates'
     },
     {
+        key = 'showCriteriaProgress',
+        type = 'checkbox',
+        text = 'Show Mythic+ Progress',
+        default = true,
+        tooltip = 'Shows the mythic+ criteria progress on the top right of the nameplate.',
+        func = 'ShowCriteriaProgress'
+    },
+    {
         key = 'colorNameplates',
         type = 'checkbox',
         text = 'Color Enemy Nameplates',
@@ -82,3 +90,4 @@ Data.settings = {
 
 Data.playerLevel = 0
 Data.unitColorMap = {}
+Data.unitCriteriaMap = {}

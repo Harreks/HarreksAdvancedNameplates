@@ -55,6 +55,31 @@ function Util.ColorAllNameplates()
     end
 end
 
+function Util.SetupEventTracker()
+    if not Util.eventTracker then
+        Util.eventTracker = CreateFrame("Frame")
+        Util.eventTracker:RegisterEvent("NAME_PLATE_UNIT_ADDED")
+        Util.eventTracker:RegisterEvent("NAME_PLATE_UNIT_REMOVED")
+        Util.eventTracker:SetScript("OnEvent", function(_, event, unit)
+            if event == "NAME_PLATE_UNIT_ADDED" then
+                if HANDB['colorNameplates'] then
+                    Core.HandleNameplateColorAdded(unit)
+                end
+                if HANDB['showCriteriaProgress'] then
+                    Core.HandleCriteriaProgressAdded(unit)
+                end
+            elseif event == "NAME_PLATE_UNIT_REMOVED" then
+                if HANDB['colorNameplates'] then
+                    Core.HandleNameplateColorRemoved(unit)
+                end
+                if HANDB['showCriteriaProgress'] then
+                    Core.HandleCriteriaProgressRemoved(unit)
+                end
+            end
+        end)
+    end
+end
+
 function Util.EnableFriendlyNameplates()
     C_CVar.SetCVar('UnitNameFriendlyPlayerName', 1)
     C_CVar.SetCVar('nameplateShowFriendlyPlayers', 1)
