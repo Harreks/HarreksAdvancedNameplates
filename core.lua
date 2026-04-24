@@ -6,14 +6,14 @@ local Ui = NS.Ui
 
 function Core.NameOnlyFriendlyNameplates(value)
     if not InCombatLockdown() then
-        Util.EnableFriendlyNameplates()
+        if value then Util.EnableFriendlyNameplates() end
         C_CVar.SetCVar('nameplateShowOnlyNameForFriendlyPlayerUnits', value and 1 or 0)
     end
 end
 
 function Core.ClassColoredFriendlyNameplates(value)
     if not InCombatLockdown() then
-        Util.EnableFriendlyNameplates()
+        if value then Util.EnableFriendlyNameplates() end
         C_CVar.SetCVar('nameplateUseClassColorForFriendlyPlayerUnitNames', value and 1 or 0)
     end
 end
