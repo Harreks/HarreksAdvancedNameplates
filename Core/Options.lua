@@ -85,6 +85,31 @@ function Core.ShowCriteriaProgress(value)
     end
 end
 
+function Core.HandleDebuffTrackingAdded(unit)
+    local nameplate = C_NamePlate.GetNamePlateForUnit(unit)
+    if nameplate then
+        Core.RegisterEngine(nameplate.UnitFrame, unit)
+    end
+end
+
+function Core.HandleDebuffTrackingRemoved(unit)
+    Core.UnregisterEngineForUnit(unit)
+end
+
+function Core.ToggleDebuffTracking(value)
+    if value then
+        Util.SetupEventTracker()
+        local nameplates = C_NamePlate.GetNamePlates()
+        for _, nameplate in ipairs(nameplates) do
+            Core.RegisterEngine(nameplate.UnitFrame, nameplate.unitToken)
+        end
+    else
+        for unit in pairs(Data.debuffTrackedFrames) do
+            Core.UnregisterEngineForUnit(unit)
+        end
+    end
+end
+
 hooksecurefunc("CompactUnitFrame_UpdateHealthColor", function(frame)
     if frame.unit and Data.unitColorMap[frame.unit] then
         local nameplate = C_NamePlate.GetNamePlateForUnit(frame.unit)

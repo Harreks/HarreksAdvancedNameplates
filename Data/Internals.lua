@@ -85,7 +85,22 @@ Data.settings = {
         default = 'FFFF0000',
         tooltip = 'Nameplate color for melee units.',
         parent = 'colorNameplates'
+    },
+    --[[
+    {
+        key = 'debuffTrackingHeader',
+        type = 'header',
+        text = 'Debuff Tracking'
+    },
+    {
+        key = 'enableDebuffTracking',
+        type = 'checkbox',
+        text = 'Track Your Debuffs',
+        default = false,
+        tooltip = 'Shows custom indicators for your own debuffs on enemy nameplates. Configure indicators in the Debuff Designer tab.',
+        func = 'ToggleDebuffTracking'
     }
+    ]]
 }
 
 Data.playerLevel = 0
