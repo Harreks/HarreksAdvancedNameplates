@@ -1,7 +1,7 @@
 ## Interface: 120100
 ## Title: Harreks Advanced Nameplates
 ## Author: Harrek
-## Version: 1.0.4
+## Version: 1.0.5
 ## Notes: Functionality enhancement for default nameplates
 ## IconTexture: Interface/Addons/HarreksAdvancedNameplates/Assets/harrek-logo.png
 ## SavedVariables: HANDB

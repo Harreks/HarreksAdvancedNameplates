@@ -4,7 +4,6 @@ local Util = NS.Util
 local Core = NS.Core
 local Ui = NS.Ui
 
---Function to format decimals out for display (used by the designer's sliders)
 local LAMB = NS.LibAdvancedMenuBuilder
 Util.FormatForDisplay = LAMB.FormatForDisplay
 
@@ -16,8 +15,8 @@ function Util.GetNameplateColorForUnit(unit)
     elseif level == Data.playerLevel + 1 then
         color = HANDB['nameplateMinibossColor']
     elseif level == Data.playerLevel then
-        local class = UnitClassBase(unit)
-        if class == "PALADIN" then
+        local powerType = (select(2, UnitPowerType(unit)))
+        if powerType == "MANA" then
             color = HANDB['nameplateCasterColor']
         else
             color = HANDB['nameplateMeleeColor']
